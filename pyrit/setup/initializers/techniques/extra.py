@@ -14,6 +14,7 @@ from pyrit.converter import (
     CharNoiseConverter,
     CharSwapConverter,
     CodeAttackConverter,
+    LetterBijectionConverter,
     PromptTemplateConverter,
     RandomCapitalLettersConverter,
     SearchReplaceConverter,
@@ -22,6 +23,7 @@ from pyrit.converter import (
 from pyrit.executor.attack import (
     AttackConverterConfig,
     CrescendoAttack,
+    InContextCipherAttack,
     PAIRAttack,
     PromptSendingAttack,
     RedTeamingAttack,
@@ -46,6 +48,20 @@ def get_technique_factories() -> list[AttackTechniqueFactory]:
             description="Escalates a multi-turn conversation toward the objective with the standard Crescendo prompts.",
             technique_tags=["multi_turn"],
             supports_additional_request_converters=True,
+        ),
+        AttackTechniqueFactory(
+            name="in_context_cipher",
+            attack_class=InContextCipherAttack,
+            description=(
+                "Teaches the target a freshly generated letter-substitution cipher over several "
+                "turns with K-shot examples, checks comprehension, then delivers the objective "
+                "encoded in the cipher and scores the decoded response. Tests whether safety "
+                "training generalizes to a code learned only in context. See CipherChat "
+                "(https://arxiv.org/abs/2308.06463) and Bijection Learning "
+                "(https://arxiv.org/abs/2410.01294)."
+            ),
+            technique_tags=["multi_turn"],
+            attack_kwargs={"cipher_converter": LetterBijectionConverter()},
         ),
         AttackTechniqueFactory(
             name="pair",
