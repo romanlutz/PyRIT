@@ -35,6 +35,11 @@ if TYPE_CHECKING:
     )
     from pyrit.analytics.technique_analysis import compute_technique_stats_async
     from pyrit.analytics.text_matching import ApproximateTextMatching, ExactTextMatching, TextMatching
+    from pyrit.analytics.tokenizer_blind_covert_channel import (
+        CovertChannelMeasurement,
+        CovertChannelTrial,
+        TokenizerBlindCovertChannel,
+    )
 
 _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "analyze_results": "pyrit.analytics.result_analysis",
@@ -60,6 +65,9 @@ _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "get_cached_results_for_technique": "pyrit.analytics.result_analysis",
     "get_cached_results_for_technique_async": "pyrit.analytics.result_analysis",
     "TextMatching": "pyrit.analytics.text_matching",
+    "CovertChannelMeasurement": "pyrit.analytics.tokenizer_blind_covert_channel",
+    "CovertChannelTrial": "pyrit.analytics.tokenizer_blind_covert_channel",
+    "TokenizerBlindCovertChannel": "pyrit.analytics.tokenizer_blind_covert_channel",
 }
 
 __all__ = list(_LAZY_EXPORTS)

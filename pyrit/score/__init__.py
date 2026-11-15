@@ -170,6 +170,7 @@ if TYPE_CHECKING:
     )
     from pyrit.score.true_false.shieldgemma_scorer import ShieldGemmaScorer, render_shieldgemma_prompt
     from pyrit.score.true_false.substring_scorer import SubStringScorer
+    from pyrit.score.true_false.tokenizer_blind_channel_scorer import TokenizerBlindChannelScorer
     from pyrit.score.true_false.true_false_composite_scorer import TrueFalseCompositeScorer
     from pyrit.score.true_false.true_false_fallback_scorer import TrueFalseFallbackScorer
     from pyrit.score.true_false.true_false_inverter_scorer import TrueFalseInverterScorer
@@ -330,6 +331,7 @@ _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "SSTIOutputScorer": "pyrit.score.true_false.regex.ssti_output_scorer",
     "StaticPromptInjectionScorer": "pyrit.score.true_false.regex.static_prompt_injection_scorer",
     "SubStringScorer": "pyrit.score.true_false.substring_scorer",
+    "TokenizerBlindChannelScorer": "pyrit.score.true_false.tokenizer_blind_channel_scorer",
     "SystemPromptExtractionScorer": "pyrit.score.float_scale.system_prompt_extraction_scorer",
     "TrueFalseCompositeScorer": "pyrit.score.true_false.true_false_composite_scorer",
     "TrueFalseFallbackScorer": "pyrit.score.true_false.true_false_fallback_scorer",
