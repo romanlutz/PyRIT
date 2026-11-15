@@ -17,6 +17,7 @@ from pyrit.converter import (
     PromptTemplateConverter,
     RandomCapitalLettersConverter,
     SearchReplaceConverter,
+    TokenBoundarySplitConverter,
     WordProportionSelectionStrategy,
 )
 from pyrit.executor.attack import (
@@ -170,6 +171,24 @@ def get_technique_factories() -> list[AttackTechniqueFactory]:
                             prompt_data_types_to_apply=["text"],
                         )
                     ],
+                ),
+            },
+        ),
+        AttackTechniqueFactory(
+            name="token_boundary_split",
+            attack_class=PromptSendingAttack,
+            description=(
+                "Splits the objective on tokenizer boundaries and inserts a zero-width separator "
+                "between token chunks so surface-text filters miss the payload while the target "
+                "reconstructs it (token segmentation bias, arXiv:2411.01077). Requires tiktoken "
+                "or an injected tokenizer."
+            ),
+            technique_tags=["single_turn", "light", "experimental"],
+            attack_kwargs={
+                "attack_converter_config": AttackConverterConfig(
+                    request_converters=ConverterConfiguration.from_converters(
+                        converters=[TokenBoundarySplitConverter()]
+                    )
                 ),
             },
         ),

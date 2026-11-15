@@ -236,6 +236,31 @@ class _Vocabulary:
         return self._tokens
 
 
+class _EncodeDecodeTokenizer:
+    """A minimal encode/decode tokenizer for TokenBoundarySplitConverter samples.
+
+    Its ``name`` is what the converter records in its identifier, so two instances with distinct
+    names produce distinct identifiers.
+    """
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+    def encode(self, text: str) -> list[int]:
+        return [ord(character) for character in text]
+
+    def decode(self, token_ids: list[int]) -> str:
+        return "".join(chr(token_id) for token_id in token_ids)
+
+
+def _wrap_in_brackets(chunk: str) -> str:
+    return f"[{chunk}]"
+
+
+def _wrap_in_braces(chunk: str) -> str:
+    return f"{{{chunk}}}"
+
+
 def make_samples(folder: Path) -> dict[str, tuple[Any, ...]]:
     images = []
     for index in range(20):
@@ -423,6 +448,11 @@ def make_samples(folder: Path) -> dict[str, tuple[Any, ...]]:
             sorted(path.stem for path in (Path(CONVERTER_SEED_PROMPT_PATH) / "persuasion").glob("*.yaml"))
         ),
         "tokenizer": (_Vocabulary("abcdefgh"), _Vocabulary("ijklmnop")),
+        "TokenBoundarySplitConverter.tokenizer": (
+            _EncodeDecodeTokenizer("split-tokenizer-a"),
+            _EncodeDecodeTokenizer("split-tokenizer-b"),
+        ),
+        "TokenBoundarySplitConverter.chunk_transform": (_wrap_in_brackets, _wrap_in_braces),
         "MathObfuscationConverter.rng": (random.Random(1), random.Random(2)),
         "retry_exceptions": ((ValueError,), (KeyError,)),
         "SearchReplaceConverter.regex_flags": (

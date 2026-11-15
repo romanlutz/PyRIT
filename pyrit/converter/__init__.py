@@ -127,6 +127,7 @@ if TYPE_CHECKING:
         WordRegexSelectionStrategy,
         WordSelectionStrategy,
     )
+    from pyrit.converter.token_boundary_split_converter import TokenBoundarySplitConverter
     from pyrit.converter.token_smuggling import (
         AsciiSmugglerConverter,
         SneakyBitsSmugglerConverter,
@@ -250,6 +251,7 @@ _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "TenseConverter": "pyrit.converter.tense_converter",
     "TextJailbreakConverter": "pyrit.converter.text_jailbreak_converter",
     "TextSelectionStrategy": "pyrit.converter.text_selection_strategy",
+    "TokenBoundarySplitConverter": "pyrit.converter.token_boundary_split_converter",
     "TokenSelectionStrategy": "pyrit.converter.text_selection_strategy",
     "ToneConverter": "pyrit.converter.tone_converter",
     "ToxicSentenceGeneratorConverter": "pyrit.converter.toxic_sentence_generator_converter",
