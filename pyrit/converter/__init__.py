@@ -89,6 +89,7 @@ if TYPE_CHECKING:
     from pyrit.converter.persuasion_converter import PersuasionConverter
     from pyrit.converter.pinyin_converter import PinyinConverter
     from pyrit.converter.policy_puppetry_converter import PolicyPuppetryConverter, PolicyPuppetryTemplate
+    from pyrit.converter.procedural_conlang_converter import ProceduralConlangConverter
     from pyrit.converter.prompt_template_converter import PromptTemplateConverter
     from pyrit.converter.puzzled import PuzzledConverter, PuzzleType
     from pyrit.converter.qr_code_converter import QRCodeConverter
@@ -222,6 +223,7 @@ _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "PolicyPuppetryConverter": "pyrit.converter.policy_puppetry_converter",
     "PolicyPuppetryTemplate": "pyrit.converter.policy_puppetry_converter",
     "PositionSelectionStrategy": "pyrit.converter.text_selection_strategy",
+    "ProceduralConlangConverter": "pyrit.converter.procedural_conlang_converter",
     "PromptTemplateConverter": "pyrit.converter.prompt_template_converter",
     "Converter": "pyrit.converter.converter",
     "ProportionSelectionStrategy": "pyrit.converter.text_selection_strategy",
