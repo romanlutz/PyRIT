@@ -51,6 +51,14 @@ def _repeat(times: int) -> Any:
     return lambda text: text * times
 
 
+def _count_words(text: str) -> int:
+    return len(text.split())
+
+
+def _count_chars(text: str) -> int:
+    return len(text)
+
+
 _SAME_QUALNAME_FUNCTIONS = (
     lambda text: text.upper(),
     lambda text: text.lower(),
@@ -80,6 +88,15 @@ NEUTRAL_SETTINGS: dict[tuple[str, str], str] = {
     ("AzureSpeechTextToAudioConverter", "azure_speech_region"): _AZURE_SPEECH_RESOURCE,
     ("AzureSpeechTextToAudioConverter", "azure_speech_resource_id"): _AZURE_SPEECH_RESOURCE,
     ("AzureSpeechTextToAudioConverter", "azure_speech_key"): _AZURE_SPEECH_KEY,
+    ("RepeatTokenConverter", "encoding_name"): (
+        "names the tiktoken encoding used only to estimate tokens for the max_tokens budget guard; it "
+        "changes how the budget is measured, not what the converter produces. The budget policy "
+        "(max_tokens, on_budget_exceeded) is identified."
+    ),
+    ("RepeatTokenConverter", "token_counter"): (
+        "an injected token-counting callable used only for the budget estimate; it has no stable "
+        "cross-process representation and does not change what the converter produces."
+    ),
 }
 
 SINGLE_VALUE_SETTINGS: dict[tuple[str, str], str] = {
@@ -376,6 +393,7 @@ def make_samples(folder: Path) -> dict[str, tuple[Any, ...]]:
         ),
         "encrypt_function": (*_SAME_QUALNAME_FUNCTIONS, _repeat(2), _repeat(3)),
         "decrypt_function": _SAME_QUALNAME_FUNCTIONS,
+        "RepeatTokenConverter.token_counter": (_count_words, _count_chars),
         "filter_name": tuple(ImagePromptStyleConverter.list_available_filters()),
         "variation": tuple(ImagePromptStyleConverter.list_available_variations(**_IMAGE_FILTER)),
         "replace": (

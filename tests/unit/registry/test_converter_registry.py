@@ -564,8 +564,10 @@ class TestClassMetadata:
             {
                 "end_token",
                 "mask_token",
+                "max_tokens",
                 "preserve_tokens",
                 "start_token",
+                "token_counter",
                 "token_insert_mode",
                 "token_to_repeat",
                 "tokenizer",
