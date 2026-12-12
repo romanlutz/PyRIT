@@ -67,6 +67,15 @@ class TokenizerBlindChannelScorer(MessageTrueFalseScorer):
         is NOT a peer-reviewed academic source. That exact two-model-asymmetry claim should be
         treated as unverified inspiration; this monitor itself only measures presence/absence of
         the invisible codepoint classes above, which is grounded in Boucher et al.
+
+    References:
+        - Boucher et al., "Bad Characters: Imperceptible NLP Attacks," IEEE S&P 2022
+          [@boucher2022badcharacters] (primary, peer-reviewed).
+        - Boucher and Anderson, "Trojan Source: Invisible Vulnerabilities" [@boucher2023trojan].
+        - Rehberger, "Hiding and Finding Text with Unicode Tags" [@embracethered2024unicode] (blog).
+        - Rehberger, "Sneaky Bits and ASCII Smuggler" [@embracethered2025sneakybits] (blog).
+        - GLOSSOPETRAE, https://github.com/elder-plinius/GLOSSOPETRAE -- repository writeup; NOT
+          peer-reviewed. Inspiration only for the two-model tokenizer blind-spot framing.
     """
 
     _DEFAULT_VALIDATOR: ScorerPromptValidator = ScorerPromptValidator(supported_data_types=["text"])

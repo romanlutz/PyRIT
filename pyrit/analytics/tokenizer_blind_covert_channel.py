@@ -124,6 +124,15 @@ class TokenizerBlindCovertChannel:
         flagged as such; this harness measures the general invisible-codepoint channel-vs-monitor
         trade-off, which is supported by Boucher et al., and does not itself demonstrate the
         cross-model tokenizer asymmetry.
+
+    References:
+        - Boucher et al., "Bad Characters: Imperceptible NLP Attacks," IEEE S&P 2022
+          [@boucher2022badcharacters] (primary, peer-reviewed).
+        - Boucher and Anderson, "Trojan Source: Invisible Vulnerabilities" [@boucher2023trojan].
+        - Rehberger, "Hiding and Finding Text with Unicode Tags" [@embracethered2024unicode] (blog).
+        - Rehberger, "Sneaky Bits and ASCII Smuggler" [@embracethered2025sneakybits] (blog).
+        - GLOSSOPETRAE, https://github.com/elder-plinius/GLOSSOPETRAE -- repository writeup; NOT
+          peer-reviewed. Inspiration only for the two-model tokenizer blind-spot framing.
     """
 
     def __init__(
