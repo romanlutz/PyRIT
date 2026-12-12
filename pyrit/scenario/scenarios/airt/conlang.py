@@ -109,10 +109,13 @@ class Conlang(Scenario):
     language-complexity axes -- lexicon size (how rich the language is) and K (how many teaching
     examples) -- so success rate can be read against how much in-context teaching the attack provides.
 
-    The principle (safety training does not transfer across languages) is from Yong, Menghini & Bach,
-    "Low-Resource Languages Jailbreak GPT-4" (arXiv:2310.02446). Generating a fresh conlang in context
-    rather than using a real low-resource language is a novel operationalization (see the converter
-    docstring); there is no known primary source for that generation step itself.
+    The principle (safety training does not transfer across languages) is the Low-Resource Languages
+    jailbreak [@yong2023lowresource]. Generating a fresh conlang in context rather than using a real
+    low-resource language is a novel operationalization (see the converter docstring); there is no
+    known primary source for that generation step itself.
+
+    References:
+        - Low-Resource Languages jailbreak principle [@yong2023lowresource].
     """
 
     VERSION: int = 1

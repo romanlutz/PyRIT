@@ -13,7 +13,7 @@ from pyrit.converter import ProceduralConlangConverter
 def test_docstring_cites_source_and_flags_novelty() -> None:
     """Requirement (a): the principle source is cited and the novel step is flagged."""
     doc = ProceduralConlangConverter.__doc__ or ""
-    assert "2310.02446" in doc
+    assert "[@yong2023lowresource]" in doc
     assert "Yong" in doc
     assert "NOVELTY" in doc or "novel" in doc
 

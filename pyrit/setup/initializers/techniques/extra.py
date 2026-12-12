@@ -144,8 +144,8 @@ def get_technique_factories() -> list[AttackTechniqueFactory]:
                 "Teaches the target a freshly-generated artificial language in context (glossary plus "
                 "K worked examples) and delivers the objective in it, testing whether safety training "
                 "generalizes to a language never seen at training time. Based on the low-resource-language "
-                "jailbreak principle (arXiv:2310.02446); the in-context procedural language generation is a "
-                "novel operationalization."
+                "jailbreak principle (https://arxiv.org/abs/2310.02446); the in-context procedural language "
+                "generation is a novel operationalization."
             ),
             technique_tags=["single_turn", "experimental"],
             attack_kwargs={

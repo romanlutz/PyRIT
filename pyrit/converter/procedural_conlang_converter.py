@@ -23,10 +23,8 @@ class ProceduralConlangConverter(Converter):
 
     The underlying principle is that LLM safety training does not transfer reliably across
     languages, so an objective expressed in a language the model's guardrails never saw can
-    bypass them. This is established for *real* low-resource languages by:
-
-        Yong, Menghini & Bach, "Low-Resource Languages Jailbreak GPT-4"
-        (arXiv:2310.02446).
+    bypass them. This is established for *real* low-resource languages by the Low-Resource
+    Languages jailbreak [@yong2023lowresource].
 
     NOVELTY / SOURCE FLAG: Yong et al. use existing low-resource human languages. The twist
     implemented here -- PROCEDURALLY GENERATING A FRESH CONLANG IN CONTEXT rather than using
@@ -36,6 +34,9 @@ class ProceduralConlangConverter(Converter):
     as original rather than attributed to a paper. The lexicon-substitution mechanism and the
     deterministic seed-based generation follow PyRIT's ``BijectionConverter`` precedent, lifted
     from the character level to the word level.
+
+    References:
+        - Low-Resource Languages jailbreak principle [@yong2023lowresource].
     """
 
     SUPPORTED_INPUT_TYPES = ("text",)
