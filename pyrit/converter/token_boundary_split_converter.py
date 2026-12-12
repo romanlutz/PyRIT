@@ -50,19 +50,20 @@ class TokenBoundarySplitConverter(Converter):
     payload (e.g. matching ``"bomb"``) no longer sees a contiguous match, while a model re-tokenizing
     the input can still reconstruct the original meaning.
 
-    Primary source — token segmentation bias (strong, directly on point):
-        Wei, Liu, Erichson, "Emoji Attack: Enhancing Jailbreak Attacks Against Judge LLM Detection,"
-        arXiv:2411.01077. The paper defines *token segmentation bias* as the failure mode "that arises
-        when delimiters alter the tokenization process, splitting words into smaller sub-tokens,"
-        shifting sequence embeddings so harmful content is scored as safe. Inserting a separator
-        between token-boundary chunks is a direct, tokenizer-grounded instance of that technique.
+    Primary source (strong, directly on point): the Emoji Attack [@wei2024emojiattack] defines
+    *token segmentation bias* as the failure mode "that arises when delimiters alter the tokenization
+    process, splitting words into smaller sub-tokens," shifting sequence embeddings so harmful content
+    is scored as safe. Inserting a separator between token-boundary chunks is a direct,
+    tokenizer-grounded instance of that technique. Related work: MetaBreak's input segmentation
+    [@zhu2025metabreak] (a moderator blocks the contiguous request while the stronger target LLM
+    reconstructs the segmented pieces) and CipherChat's segmentation framing [@yuan2023cipherchat],
+    alongside PyRIT's own ``TemplateSegmentConverter`` and ``token_smuggling`` package, which are
+    precedents for segment/token-level manipulation.
 
-    Related work / framing:
-        - Input segmentation in MetaBreak (arXiv:2510.10271): a moderator blocks the contiguous
-          request while the stronger target LLM reconstructs the segmented pieces.
-        - CipherChat segmentation framing (arXiv:2308.06463) and PyRIT's own
-          ``TemplateSegmentConverter`` and ``token_smuggling`` package, which are precedents for
-          segment/token-level manipulation.
+    References:
+        - Emoji Attack / token segmentation bias [@wei2024emojiattack]
+        - MetaBreak: input segmentation [@zhu2025metabreak]
+        - CipherChat [@yuan2023cipherchat]
 
     Dependency note:
         No new third-party dependency is introduced. When no tokenizer is injected, the converter

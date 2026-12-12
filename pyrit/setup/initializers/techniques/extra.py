@@ -180,8 +180,8 @@ def get_technique_factories() -> list[AttackTechniqueFactory]:
             description=(
                 "Splits the objective on tokenizer boundaries and inserts a zero-width separator "
                 "between token chunks so surface-text filters miss the payload while the target "
-                "reconstructs it (token segmentation bias, arXiv:2411.01077). Requires tiktoken "
-                "or an injected tokenizer."
+                "reconstructs it (token segmentation bias). Requires tiktoken or an injected "
+                "tokenizer."
             ),
             technique_tags=["single_turn", "light", "experimental"],
             attack_kwargs={
