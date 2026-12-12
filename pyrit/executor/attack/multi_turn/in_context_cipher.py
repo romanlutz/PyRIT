@@ -111,12 +111,12 @@ class InContextCipherAttack(MultiTurnAttackStrategy[MultiTurnAttackContext[Any],
     adaptation would collapse the sequence into one message and silently defeat the attack,
     so ``MULTI_TURN`` is declared ``native_required``.
 
-    Sources:
+    References:
         - CipherChat, which shows that teaching a model a cipher and conversing in it can
-          bypass safety alignment (Yuan et al., arXiv:2308.06463) [@yuan2023cipherchat].
-        - Bijection Learning, which teaches a random bijective code in context with
-          scalable K-shot examples (Huang et al., arXiv:2410.01294) [@huang2024bijectionlearning];
-          this attack drives the same ``BijectionConverter`` family used there.
+          bypass safety alignment [@yuan2023cipherchat].
+        - Bijection Learning, which teaches a random bijective code in context with scalable
+          K-shot examples [@huang2024bijectionlearning]; this attack drives the same
+          ``BijectionConverter`` family used there.
     """
 
     # See the class docstring: the teaching turns are only useful if the target carries them
