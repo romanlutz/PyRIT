@@ -1,0 +1,70 @@
+# Throwaway experiment: how do the macOS unit tests behave with 1-4 xdist workers?
+# Not meant to be merged.
+
+name: macos_worker_experiment
+
+on:
+  push:
+    branches:
+      - "experiment/macos-xdist-workers"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macos n=${{ matrix.workers }} run ${{ matrix.attempt }}
+    strategy:
+      fail-fast: false
+      matrix:
+        workers: [1, 2, 3, 4]
+        attempt: [1, 2, 3]
+    runs-on: macos-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version-file: uv.lock
+
+      - name: Install PyRIT with uv
+        run: uv sync --extra all
+
+      - name: Machine
+        run: |
+          echo "cpus: $(sysctl -n hw.ncpu)"
+          echo "memory GB: $(( $(sysctl -n hw.memsize) / 1073741824 ))"
+          sysctl vm.swapusage
+          memory_pressure | tail -1
+
+      - name: Run unit tests with memory sampling
+        shell: bash
+        run: |
+          (
+            while true; do
+              ts=$(date +%H:%M:%S)
+              swap=$(sysctl -n vm.swapusage | awk '{print $6}')
+              free=$(memory_pressure 2>/dev/null | awk -F': ' '/free percentage/{print $2}')
+              comp=$(vm_stat | awk '/occupied by compressor/{gsub(/\./,"",$NF); printf "%.0f", $NF*16384/1048576}')
+              rss=$(ps -axo rss=,command= | awk '/[p]ytest/{s+=$1; n++} END{printf "%d procs %.0f MB", n, s/1024}')
+              load=$(sysctl -n vm.loadavg)
+              echo "MEM $ts swap_used=$swap free=$free compressor_mb=$comp pytest=[$rss] load=$load"
+              sleep 30
+            done
+          ) > memlog.txt 2>&1 &
+          sampler=$!
+          set +e
+          start=$(date +%s)
+          uv run -m pytest -n ${{ matrix.workers }} --dist=loadfile tests/unit --durations=25
+          status=$?
+          echo "PYTEST_SECONDS=$(( $(date +%s) - start )) workers=${{ matrix.workers }} status=$status"
+          kill $sampler
+          cat memlog.txt
+          exit $status
