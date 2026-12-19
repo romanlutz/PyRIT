@@ -14,11 +14,12 @@ permissions:
 
 jobs:
   macos:
-    name: macos n=${{ matrix.workers }} run ${{ matrix.attempt }}
+    name: macos fix n=${{ matrix.workers }} run ${{ matrix.attempt }}
     strategy:
       fail-fast: false
       matrix:
-        workers: [1, 2, 3, 4]
+        # Second round: the registry signature fix is applied; compare with round one.
+        workers: [2, 4]
         attempt: [1, 2, 3]
     runs-on: macos-latest
     timeout-minutes: 180
