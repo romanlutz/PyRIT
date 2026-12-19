@@ -41,6 +41,7 @@ reads and applies it. It performs no eager heavy imports and never imports
 from __future__ import annotations
 
 import copy
+import functools
 import inspect
 import logging
 import re
@@ -213,6 +214,25 @@ def _json_input_parameters(cls: type) -> list[Parameter]:
     ]
 
 
+@functools.cache
+def _builtin_constructor_signature(init: Callable[..., Any]) -> inspect.Signature:
+    """
+    Return the signature of a constructor that is not a Python function.
+
+    ``inspect.signature`` parses the text signature of a built-in such as
+    ``object.__init__`` on every call. Each parse copies ``sys.modules`` and leaves
+    the copy in a reference cycle, so the memory stays in use until a full garbage
+    collection. Built-in constructors never change, so the result is kept.
+
+    Args:
+        init (Callable[..., Any]): A built-in constructor, such as ``object.__init__``.
+
+    Returns:
+        inspect.Signature: The constructor's signature.
+    """
+    return inspect.signature(init)
+
+
 def _constructor_sources(cls: type) -> list[tuple[type, inspect.Signature]]:
     """
     Return the constructor signatures that form ``cls``'s build contract.
@@ -235,7 +255,10 @@ def _constructor_sources(cls: type) -> list[tuple[type, inspect.Signature]]:
     for owner in get_constructor_owners(cls):
         init = owner.__dict__["__init__"]
         try:
-            signature = inspect.signature(init)
+            if isinstance(init, types.FunctionType):
+                signature = inspect.signature(init)
+            else:
+                signature = _builtin_constructor_signature(init)
         except (ValueError, TypeError) as exc:
             raise ValueError(f"Failed to inspect __init__ signature for '{cls.__name__}': {exc}") from exc
         constructor = inspect.unwrap(init)

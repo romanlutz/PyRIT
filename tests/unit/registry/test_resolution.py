@@ -5,11 +5,13 @@
 Tests for the shared registry constructor-argument resolution primitive.
 """
 
+import inspect
 import re
 from collections.abc import Callable
 from enum import Enum
 from pathlib import Path
 from typing import Any, Literal
+from unittest.mock import patch
 
 import pytest
 
@@ -27,6 +29,7 @@ from pyrit.models import (
 from pyrit.prompt_target import PromptTarget
 from pyrit.registry import ConverterRegistry, ScorerRegistry, SourceRegistry, TargetRegistry
 from pyrit.registry.resolution import (
+    _builtin_constructor_signature,
     _registry_getter_for_component_type,
     derive_parameters,
     display_choices,
@@ -676,6 +679,18 @@ class TestDeriveParameters:
     def test_descriptions_parsed(self) -> None:
         params = {p.name: p for p in derive_parameters(cls=_Plain)}
         assert params["count"].description == "A required count."
+
+    def test_builtin_constructor_signature_is_inspected_once(self) -> None:
+        # Inspecting a built-in such as object.__init__ copies sys.modules on every call.
+        class _NoConstructor:
+            pass
+
+        _builtin_constructor_signature.cache_clear()
+        with patch("pyrit.registry.resolution.inspect.signature", wraps=inspect.signature) as signature:
+            derived = [derive_parameters(cls=_NoConstructor) for _ in range(3)]
+
+        assert derived == [[], [], []]
+        signature.assert_called_once_with(object.__init__)
 
     def test_seed_prompt_metadata_and_resolution_use_the_existing_parameter_contract(self) -> None:
         default_prompt = SeedPrompt(value="Default\ninstructions")
